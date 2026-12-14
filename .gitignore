@@ -1,0 +1,10 @@
+/modelo/
+.DS_Store
+Thumbs.db
+scratch/
+.scratch/
+_scratch/
+scratch-*/
+scratch_*/
+.scratch-*/
+.scratch_*/
