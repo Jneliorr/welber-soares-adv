@@ -156,7 +156,7 @@ details[open] > summary::after { content: "−"; }
     linear-gradient(var(--red), var(--red)) bottom right / 2px 29px no-repeat,
     var(--sheet);
 }
-.hero-image img { width: 100%; filter: grayscale(1) contrast(1.06); }
+.hero-image img { width: 100%; }
 figcaption { margin-top: .75rem; font-size: .88rem; }
 
 .credentials { padding-block: 24px; border-block: 1px solid var(--line); background: #e4e4de; }
