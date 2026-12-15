@@ -49,39 +49,41 @@ if (intro && !reducedMotion.matches) {
       sessionStorage.setItem("ws_intro_seen", "1");
     } catch (_) {}
 
+    const skipButton = intro.querySelector(".intro-skip");
+    const previousFocus = document.activeElement;
+    const page = [...document.body.children].filter((element) => element !== intro && !element.inert);
+
     intro.hidden = false;
     document.documentElement.classList.add("intro-active");
+    page.forEach((element) => { element.inert = true; });
+    skipButton.focus({ preventScroll: true });
 
     let dismissed = false;
     let autoTimer;
-    let hideTimer;
 
     const dismissIntro = () => {
       if (dismissed) return;
       dismissed = true;
       clearTimeout(autoTimer);
+      document.removeEventListener("keydown", onKeydown);
       document.documentElement.classList.remove("intro-active");
+      page.forEach((element) => { element.inert = false; });
       intro.classList.add("is-leaving");
-      hideTimer = setTimeout(() => {
+      skipButton.blur();
+      if (previousFocus !== document.body) previousFocus?.focus({ preventScroll: true });
+      setTimeout(() => {
         intro.hidden = true;
         intro.classList.remove("is-leaving");
       }, 600);
     };
 
-    const skipButton = intro.querySelector(".intro-skip");
-    if (skipButton) {
-      skipButton.addEventListener("click", (event) => {
-        event.stopPropagation();
-        dismissIntro();
-      });
-    }
+    const onKeydown = (event) => {
+      if (event.key === "Escape" || event.key === "Tab") event.preventDefault();
+      if (event.key === "Escape") dismissIntro();
+    };
 
     intro.addEventListener("click", dismissIntro);
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !intro.hidden) {
-        dismissIntro();
-      }
-    });
+    document.addEventListener("keydown", onKeydown);
 
     autoTimer = setTimeout(dismissIntro, 3000);
   }

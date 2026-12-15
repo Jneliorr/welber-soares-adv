@@ -165,20 +165,17 @@ figcaption { margin-top: .75rem; font-size: .88rem; }
 
 .section-title { font: 400 clamp(2.1rem, 5.6vw, 4.9rem)/1.02 var(--serif); letter-spacing: -.046em; }
 .section-intro { margin-top: 14px; color: var(--muted); }
-.topics, .institutional-photos, .steps { display: grid; gap: 16px; margin-top: clamp(24px, 5vw, 54px); }
-.topic {
+.practice-areas, .institutional-photos, .steps { display: grid; gap: 16px; margin-top: clamp(24px, 5vw, 54px); }
+.practice-card {
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  align-content: start;
   gap: 12px;
-  height: 100%;
   padding: clamp(18px, 3vw, 30px);
   border-top: 2px solid var(--ink);
   background: var(--sheet);
-  text-decoration: none;
 }
-.topic:hover { border-color: var(--red); background: #fff; }
-.topic h3, .steps h3 { font: 400 clamp(1.28rem, 2.45vw, 1.9rem)/1.15 var(--serif); }
-.topic p, .steps p { color: var(--muted); }
+.practice-card h3, .steps h3 { font: 400 clamp(1.28rem, 2.45vw, 1.9rem)/1.15 var(--serif); }
+.practice-card p, .steps p { color: var(--muted); }
 
 .about-copy { display: grid; gap: 22px 50px; }
 .about-copy p { max-width: 59ch; color: #d7dce4; }
@@ -221,7 +218,8 @@ figcaption { margin-top: .75rem; font-size: .88rem; }
 .footer .brand { display: block; color: var(--sheet); margin-bottom: 5px; }
 
 @media (min-width: 570px) {
-  .topics, .institutional-photos, .credentials ul, .publication-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .practice-areas, .institutional-photos, .credentials ul, .publication-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .practice-card:first-child { grid-column: span 2; }
 }
 @media (min-width: 760px) {
   .desktop-nav { display: flex; gap: clamp(16px, 3vw, 48px); }
@@ -229,7 +227,7 @@ figcaption { margin-top: .75rem; font-size: .88rem; }
   .mobile-nav { display: none; }
   .hero { grid-template-columns: 1.12fr 1fr; }
   .hero h1 { font-size: clamp(4.5rem, 10.9vw, 10.4rem); }
-  .topics, .institutional-photos, .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .practice-areas, .institutional-photos, .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .about-copy, .faq { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
 }
 @media (min-width: 1024px) {
@@ -238,7 +236,7 @@ figcaption { margin-top: .75rem; font-size: .88rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero h1::after { animation: ink-in 650ms ease-out backwards; }
-  .button, .topic { transition: background-color 180ms ease, border-color 180ms ease; }
+  .button { transition: background-color 180ms ease; }
   @keyframes ink-in { from { transform: rotate(-4deg) scaleX(0); } }
 }
 
