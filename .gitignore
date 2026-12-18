@@ -9,3 +9,4 @@ scratch_*/
 .scratch-*/
 .scratch_*/
 /.netlify/
+/node_modules/
