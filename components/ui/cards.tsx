@@ -1,71 +1,43 @@
-import type { FC } from "react";
-import { cn } from "@/lib/utils";
+﻿import { cn } from "@/lib/utils";
 
 export interface CardItem {
-  id: string | number;
+  id: string;
   title: string;
   subtitle: string;
-  imageUrl: string;
-  alt?: string;
-  imageClassName?: string;
+  alt: string;
+  wide?: boolean;
 }
 
-export interface HoverRevealCardsProps {
-  items: CardItem[];
-  className?: string;
-  cardClassName?: string;
-}
-
-const HoverRevealCards: FC<HoverRevealCardsProps> = ({
-  items,
-  className,
-  cardClassName,
-}) => (
-  <div
-    role="list"
-    className={cn(
-      "grid w-full grid-cols-1 gap-4 md:grid-cols-3",
-      "[&:has(>:focus-visible)>:not(:focus-visible)]:opacity-60",
-      "[&:has(>:focus-visible)>:not(:focus-visible)]:blur-[2px]",
-      "motion-safe:[&:has(>:focus-visible)>:not(:focus-visible)]:scale-[0.97]",
-      "[@media(hover:hover)]:[&:has(>:hover):not(:has(>:focus-visible))>:not(:hover)]:opacity-60",
-      "[@media(hover:hover)]:[&:has(>:hover):not(:has(>:focus-visible))>:not(:hover)]:blur-[2px]",
-      "motion-safe:[@media(hover:hover)]:[&:has(>:hover):not(:has(>:focus-visible))>:not(:hover)]:scale-[0.97]",
-      className,
-    )}
-  >
-    {items.map(({ id, title, subtitle, imageUrl, alt, imageClassName }) => (
-      <div
-        key={id}
-        role="listitem"
-        tabIndex={0}
-        className={cn(
-          "relative isolate flex min-h-80 items-end overflow-hidden rounded-xl bg-slate-800 text-white shadow-lg",
-          "motion-safe:transition-[scale,opacity,filter] motion-safe:duration-500 motion-safe:ease-in-out",
-          "motion-safe:hover:scale-105 motion-safe:focus-visible:scale-105",
-          "hover:z-10 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white",
-          cardClassName,
-        )}
-      >
-        <img
-          className={cn("absolute inset-0 -z-20 h-full! w-full object-cover", imageClassName)}
-          src={imageUrl}
-          alt={alt ?? ""}
-          loading="lazy"
-          decoding="async"
-        />
-        <div className="absolute inset-0 -z-10 bg-linear-to-t from-black/95 via-black/45 via-38% to-transparent" />
-        <div className="grid gap-2 p-5 xl:p-6">
-          <p className="font-(family-name:--mono) text-xs leading-snug tracking-widest uppercase">
-            {subtitle}
-          </p>
-          <h3 className="font-(family-name:--serif) text-xl font-normal text-balance xl:text-2xl">
-            {title}
-          </h3>
+export default function PhotoGallery({ items }: { items: CardItem[] }) {
+  return (
+    <>
+      <ul className="photo-gallery grid grid-cols-1 gap-3 md:grid-cols-6 md:gap-4" aria-label="Galeria de fotos de Welber Soares">
+        {items.map(({ id, title, subtitle, alt, wide }) => (
+          <li key={id} className={cn("min-w-0", wide ? "md:col-span-3" : "md:col-span-2")}>
+            <a className="gallery-card" href={`assets/img/galeria/${id}.webp`} aria-label={`Ampliar foto — ${title}, ${subtitle}`}>
+              <img src={`assets/img/galeria/${id}-mini.webp`} alt={alt} loading="lazy" decoding="async" />
+              <span className="gallery-label">
+                <span className="eyebrow">{subtitle}</span>
+                <span className="gallery-title">{title}</span>
+              </span>
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6" />
+              </svg>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <dialog id="gallery-viewer" aria-label="Foto ampliada" data-lenis-prevent="">
+        <form method="dialog">
+          <button aria-label="Fechar foto" type="submit">×</button>
+        </form>
+        <img alt="" />
+        <div className="gallery-controls">
+          <button type="button" aria-label="Foto anterior">←</button>
+          <p aria-live="polite" aria-atomic="true" />
+          <button type="button" aria-label="Próxima foto">→</button>
         </div>
-      </div>
-    ))}
-  </div>
-);
-
-export default HoverRevealCards;
+      </dialog>
+    </>
+  );
+}

@@ -18,6 +18,6 @@
     "typescript": "^7.1.2"
   },
   "scripts": {
-    "build": "tsc --noEmit && tsx gallery.tsx && tailwindcss -i styles/gallery.css -o site/assets/css/gallery.css --minify"
+    "build": "tsc --noEmit && tsx gallery.tsx && tailwindcss -i styles/gallery.css -o site/assets/css/gallery.css --minify && node publish.mjs"
   }
 }

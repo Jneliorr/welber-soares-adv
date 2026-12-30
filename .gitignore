@@ -10,3 +10,4 @@ scratch_*/
 .scratch_*/
 /.netlify/
 /node_modules/
+/dist/

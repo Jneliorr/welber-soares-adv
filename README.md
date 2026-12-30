@@ -1,21 +1,24 @@
 ﻿# Welber Soares
 
-O site estático fica em `site/`. Para testar localmente, execute na raiz do projeto com Node.js, npm e Python 3 instalados.
+A página oficial usa o tema azul-marinho em `site/index.html`. Para gerar e conferir a versão de publicação, execute na raiz do projeto com Node.js, npm e Python 3 instalados.
 
 ```sh
 npm ci
 npm run build
-python -m http.server 5173 --bind 127.0.0.1 --directory site
+python -m http.server 5173 --bind 127.0.0.1 --directory dist
 ```
 
-Compare a versão azul-acinzentada em http://127.0.0.1:5173/ com a versão azul-marinho em http://127.0.0.1:5173/fundo-anterior.html.
-Edite o conteúdo em `site/index.html`. O comando `npm run build` gera novamente a página de comparação a partir da inicial.
+Abra http://127.0.0.1:5173/. O Netlify publica `dist/` e redireciona o antigo endereço `/fundo-anterior.html` para a página inicial. O script `publish.mjs` copia os arquivos públicos, mantendo os originais de `site/assets/img/documentos`, `fotos` e `logos` fora da publicação.
 
 ## Como editar
 
-- A paleta e os estilos gerais ficam em `site/assets/css/style.css`.
-- Edite fotos, legendas e enquadramento em `gallery.tsx`. O React gera o trecho entre os marcadores da galeria em `site/index.html`.
-- O componente fica em `components/ui/cards.tsx`. O alias `@/components/ui` em `components.json` mantém os componentes reutilizáveis no caminho usado pela CLI do shadcn. A função `cn` fica em `lib/utils.ts`.
-- O Tailwind CSS 4 usa `styles/gallery.css` sem Preflight para preservar os estilos gerais. O TypeScript usa `tsconfig.json`.
+- Edite o texto em `site/index.html` e os estilos gerais em `site/assets/css/style.css`.
+- A marca e o retrato ficam em `site/assets/img/marca/`.
+- Edite fotos, ordem e legendas em `gallery.tsx`. Cada foto usa `<id>.webp` e `<id>-mini.webp` em `site/assets/img/galeria/`.
+- Em `site/assets/img/fotos/`, os originais estão separados em `institucionais`, `retratos`, `semana-juridica` e `instagram`. Guarde em `reserva` os pares WebP retirados da galeria. O build copia para publicação todos os arquivos de `galeria`.
+- O componente React em `components/ui/cards.tsx` gera o trecho entre os marcadores da galeria. Os estilos ficam em `styles/gallery.css` e a navegação em `site/assets/js/main.js`. O Tailwind CSS 4 é usado sem Preflight para preservar os estilos gerais.
+- Execute `npm run build` e mantenha o HTML e o CSS gerado em `site/assets/css/gallery.css` no controle de versão.
 
-Execute `npm run build` depois de editar a galeria. Mantenha o HTML e o CSS gerado em `site/assets/css/gallery.css` junto com as fontes no controle de versão. A configuração do shadcn já está pronta. Para adicionar outro componente compatível, use `npx shadcn@latest add <nome>`. Componentes interativos que dependem de JavaScript exigem inicialização no navegador.
+## Versões arquivadas
+
+As versões anteriores estão em `arquivo/azul-acinzentado.html` e `arquivo/versao-3.html`, com seus próprios recursos. Para consultá-las, sirva a pasta `arquivo/` localmente. O build não altera essas páginas.
