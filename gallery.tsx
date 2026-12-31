@@ -37,8 +37,8 @@ const items: CardItem[] = [
   },
   {
     id: "escritorio",
-    title: "No escritório",
-    subtitle: "Itaboraí/RJ",
+    title: "Retrato profissional",
+    subtitle: "Welber Soares",
     alt: "Welber Soares de terno azul-marinho e braços cruzados diante de uma estante de livros jurídicos.",
   },
   {
